@@ -1,0 +1,33 @@
+{
+  "name": "ns-boilerplate",
+  "version": "1.0.0",
+  "description": "SuiteScript 2.1 + TypeScript boilerplate (SDF account customization)",
+  "private": true,
+  "scripts": {
+    "build": "npm run clean && tsc && node scripts/resolve-aliases.mjs && node scripts/copy-assets.mjs",
+    "build:zip": "npm run build && node scripts/zip.mjs",
+    "clean": "node scripts/clean.mjs",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src __tests__",
+    "lint:fix": "oxlint --fix src __tests__",
+    "format": "oxfmt src __tests__",
+    "format:check": "oxfmt --check src __tests__",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "deploy": "npm run build && suitecloud project:deploy",
+    "deploy:dry": "npm run build && suitecloud project:deploy --dryrun"
+  },
+  "devDependencies": {
+    "@hitc/netsuite-types": "^2026.2.11",
+    "@oracle/suitecloud-cli": "^4.1.1",
+    "@oracle/suitecloud-unit-testing": "^1.9.1",
+    "@types/jest": "^30.0.0",
+    "archiver": "^8.0.0",
+    "jest": "^30.5.2",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  }
+}
